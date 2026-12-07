@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c2e">
+  <title>新雅冬至，开席！</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><canvas class="brand-art" data-art="banquet" width="48" height="44" aria-hidden="true"></canvas>
+        <div><h1>新雅冬至，开席！</h1><p>清华大学新雅书院 <i></i> 科协联络部冬至摊位</p></div>
+      </div>
+      <nav aria-label="游戏工具">
+        <button class="soft-button" id="help"><span data-icon="book"></span><span>玩法说明</span></button>
+        <button class="square-button" id="audio" aria-label="开启音效" title="开启音效"><span data-icon="muted"></span></button>
+        <button class="square-button" id="fullscreen" aria-label="全屏" title="全屏"><span data-icon="expand"></span></button>
+      </nav>
+    </header>
+    <div class="layout">
+      <section class="venue panel" aria-label="冬至会场">
+        <div class="venue-heading">
+          <div class="venue-name"><canvas data-art="lantern" width="24" height="24"></canvas><h2>冬至会场</h2><span class="phase" id="phase">待开席</span></div>
+          <div class="clock" aria-label="剩余时间"><span data-icon="clock"></span><b id="time">04:00</b></div>
+        </div>
+        <div class="world" id="world">
+          <canvas id="scene" width="512" height="312" role="img" aria-label="雪中的冬至会场，中央为餐桌，三座摊位分布在会场两侧。"></canvas>
+          <div id="map-labels" aria-hidden="true"></div>
+          <div id="toast" class="toast" role="status"></div>
+          <div class="map-overlay" id="overlay" hidden>
+            <div class="dialog result" role="dialog" aria-modal="true" aria-labelledby="result-title">
+              <canvas data-art="banquet" width="48" height="44"></canvas>
+              <h2 id="result-title"></h2><p id="result-description"></p>
+              <div id="result-stats"></div>
+              <div class="dialog-actions"><button class="gold-button" id="overlay-primary"></button><button class="soft-button" id="overlay-back">返回准备</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="console">
+          <div class="mode-block"><span class="mode-label">游玩模式</span><div class="segmented" role="group" aria-label="游玩模式">
+            <button id="single" aria-pressed="true"><span data-icon="user"></span>单人</button>
+            <button id="double" aria-pressed="false"><span data-icon="users"></span>双人合作</button>
+          </div></div>
+          <button id="primary" class="gold-button"><span data-icon="play"></span><span id="primary-label">开始游戏</span></button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel side-card checklist"><div class="section-top"><h2><span class="section-icon" data-icon="basket"></span>开席清单</h2><span class="fraction"><b id="count">0</b> / <span id="total">3</span></span></div>
+          <p class="subtext">把三份开席物品带回中央餐桌</p><div id="item-list"></div>
+          <div class="wood-tip" id="wood-tip"><canvas data-art="wood" width="36" height="30"></canvas><span id="wood-hint">拾取柴火，让下一道菜提前出锅</span></div>
+        </section>
+        <section class="panel side-card characters"><div class="section-top"><h2><span class="section-icon" data-icon="users"></span>出场角色</h2><button id="cycle" class="link-button"><span data-icon="swap"></span>换角色</button></div><div id="players"></div></section>
+        <section class="panel side-card bulletin"><div class="section-top"><h2><span class="section-icon" data-icon="spark"></span>冬至时令</h2><span class="event-status" id="event-status">待触发</span></div>
+          <div class="event-detail"><canvas data-art="eventLights" width="46" height="38"></canvas><div><h3 id="event-name"></h3><p id="event-effect"></p></div></div><div class="event-track"><i id="event-fill"></i></div>
+          <p class="event-time" id="event-time"></p>
+        </section>
+      </aside>
+    </div>
+    <div class="keybar"><div class="keybar-title"><span data-icon="keyboard"></span>操作指引</div><div id="key-hints"></div><span class="automatic"><i></i>靠近自动拾取与上菜</span></div>
+  </main>
+  <dialog id="guide" class="guide dialog"><div class="section-top"><h2><span class="section-icon" data-icon="book"></span>玩法说明</h2><button id="help-close" class="square-button" aria-label="关闭说明">×</button></div>
+    <div class="guide-row"><canvas data-art="banquet" width="48" height="44"></canvas><div><h3>一起备齐冬至宴</h3><p>在倒计时结束前，把清单里的三份物品送上中央餐桌。两名玩家共用一张清单。</p></div></div>
+    <h3>取菜与上菜</h3><p>走到已出锅的摊位前自动取菜，每人一次携带一份。将菜带回中央餐桌旁即可上菜。后两道菜陆续备好，捡起场地中发光的柴火可让它们提前出锅。</p>
+    <h3>躲风与互助</h3><p>碰到寒风会短暂减速。科协巧匠能疾行，联络使者能为身边的队友撑起暖灯。冬灯亮起时，全员加速，寒风暂歇。</p>
+    <div id="guide-keys"></div><button id="help-ok" class="gold-button">知道了</button>
+  </dialog>
+  <script src="js/namespace.js"></script>
+  <script src="js/content/level.js"></script><script src="js/content/skills.js"></script><script src="js/content/characters.js"></script><script src="js/content/items.js"></script><script src="js/content/obstacles.js"></script><script src="js/content/events.js"></script><script src="js/content/objectives.js"></script>
+  <script src="js/content/firewood.js"></script><script src="js/engine/game.js"></script><script src="js/art/sprites.js"></script><script src="js/art/scenery.js"></script><script src="js/art/render.js"></script><script src="js/ui.js"></script>
+</body></html>

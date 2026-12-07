@@ -1,0 +1,11 @@
+Feast.objectives.push({
+  id:"serveFeast",enabled:true,
+  on:{
+    "item:delivered"(game){
+      if(game.state.items.every(item=>item.status==="served")){
+        game.emit("objective:complete",{id:"serveFeast"});
+        game.finish(true);
+      }
+    }
+  }
+});
